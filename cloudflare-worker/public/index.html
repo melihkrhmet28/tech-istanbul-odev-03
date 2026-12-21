@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulut Altyapı &amp; Servis Durum Portalı • Cloudflare Workers</title>
+  <link rel="stylesheet" href="/css/portal.css">
+</head>
+<body data-hydrate-services="true">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">TECH İSTANBUL</span>
+        <span class="brand-title">Bulut Altyapı Portalı</span>
+      </a>
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="/" class="nav-link active">Ana Sayfa</a>
+        <a href="/mimari" class="nav-link">Mimari &amp; Karşılaştırma</a>
+        <a href="/api/status" class="nav-link">/api/status</a>
+        <a href="/api/services" class="nav-link">/api/services</a>
+        <span class="runtime-pill"><span class="runtime-dot"></span>Cloudflare Workers (Edge V8)</span>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Ödev 03 • Melih Karaahmet • Sunucusuz Edge Sürümü</div>
+      <h1>Bulut Altyapı &amp; Servis Durum Portalı</h1>
+      <p>
+        Laravel 11 projesinin görünümünü ve işlevselliğini koruyarak <strong>Cloudflare Workers Free</strong>
+        üzerinde TypeScript ve Static Assets ile yeniden geliştirilen uç (edge) dağıtım sürümü.
+      </p>
+      <div class="hero-actions">
+        <a href="/mimari" class="btn btn-white">GCP vs Workers Karşılaştırması</a>
+        <a href="/api/compare" class="btn btn-outline-white">Karşılaştırma JSON API</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <section class="kpi-grid" aria-label="Sistem özet göstergeleri">
+        <div class="kpi-card">
+          <div class="kpi-label">İzlenen Servis</div>
+          <div class="kpi-value" id="kpi-service-count">6 Servis</div>
+          <div class="kpi-sub">Compute, Edge, Network, Storage</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Sistem Durumu</div>
+          <div class="kpi-value" style="color:#065f46;">● Operasyonel</div>
+          <div class="kpi-sub">APP_DEBUG: false (Üretim Modu)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Çalışma Ortamı</div>
+          <div class="kpi-value">Edge V8 Isolate</div>
+          <div class="kpi-sub">TypeScript + Static Assets</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Uç Konum / HTTPS</div>
+          <div class="kpi-value" id="edge-colo">Otomatik TLS</div>
+          <div class="kpi-sub">Cloudflare *.workers.dev</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Bulut Servis Envanteri</h2>
+            <p>Kategori seçimi <code>/api/services?category=...</code> uç noktasını dinamik olarak sorgular.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Kategori filtresi">
+            <button type="button" class="filter-btn active" data-category="all">Tümü</button>
+            <button type="button" class="filter-btn" data-category="compute">Compute</button>
+            <button type="button" class="filter-btn" data-category="edge">Edge</button>
+            <button type="button" class="filter-btn" data-category="network">Network</button>
+            <button type="button" class="filter-btn" data-category="storage">Storage</button>
+          </div>
+        </div>
+        <div class="service-grid" id="service-grid">
+          <div class="panel">Servisler yükleniyor...</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Canlı JSON API Test Paneli</h2>
+            <p>Workers tarafından TypeScript ile üretilen REST uç noktalarını doğrudan deneyebilirsiniz.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="api-controls">
+            <button type="button" class="btn btn-soft api-btn active" data-endpoint="/api/status">GET /api/status</button>
+            <button type="button" class="btn btn-soft api-btn" data-endpoint="/api/services">GET /api/services</button>
+            <button type="button" class="btn btn-soft api-btn" data-endpoint="/api/services?category=edge">GET /api/services?category=edge</button>
+            <button type="button" class="btn btn-soft api-btn" data-endpoint="/api/compare">GET /api/compare</button>
+            <span class="api-meta" id="api-meta">Hazır</span>
+          </div>
+          <pre class="json-viewer" id="api-output">Yükleniyor...</pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>Melih Karaahmet</strong> • Tech Istanbul Bulut Teknolojileri Eğitimi (Ödev 03)</span>
+      <span>Cloudflare Workers Free • TypeScript &amp; Static Assets</span>
+    </div>
+  </footer>
+
+  <script src="/js/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mimari &amp; Karşılaştırma • Bulut Altyapı Portalı</title>
+  <link rel="stylesheet" href="/css/portal.css">
+</head>
+<body data-hydrate-compare="true">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">TECH İSTANBUL</span>
+        <span class="brand-title">Bulut Altyapı Portalı</span>
+      </a>
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="/" class="nav-link">Ana Sayfa</a>
+        <a href="/mimari" class="nav-link active">Mimari &amp; Karşılaştırma</a>
+        <a href="/api/status" class="nav-link">/api/status</a>
+        <a href="/api/services" class="nav-link">/api/services</a>
+        <span class="runtime-pill"><span class="runtime-dot"></span>Cloudflare Workers (Edge V8)</span>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Mimari Analiz &amp; Uyarlama Raporu</div>
+      <h1>GCP Compute Engine vs. Cloudflare Workers</h1>
+      <p>
+        İki platformun sunucu yönetimi, ölçeklenebilirlik, maliyet ve çalışma ortamı açısından
+        karşılaştırılması ile Laravel bileşenlerinin Workers ortamına uyarlama haritası.
+      </p>
+      <div class="hero-actions">
+        <a href="/" class="btn btn-white">← Ana Sayfaya Dön</a>
+        <a href="/api/compare" class="btn btn-outline-white">Ham JSON Çıktısı</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>1. Platform Karşılaştırması</h2>
+            <p>Veriler canlı olarak <code>/api/compare</code> uç noktasından yüklenmektedir.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 190px;">Kriter</th>
+                <th>GCP Compute Engine (IaaS VM)</th>
+                <th>Cloudflare Workers Free (Serverless Edge)</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-tbody">
+              <tr><td colspan="3">Karşılaştırma verisi yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>2. Cloudflare Workers Free Plan Koşulları</h2>
+            <p>Resmî Cloudflare dokümantasyonundan derlenen güncel ücretsiz kullanım sınırları.</p>
+          </div>
+        </div>
+        <div class="limit-grid" id="limits-grid">
+          <div class="panel">Plan limitleri yükleniyor...</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>3. Laravel → Cloudflare Workers Bileşen Uyarlaması</h2>
+            <p>Standart PHP/Laravel yerine Workers uyumlu TypeScript &amp; Static Assets eşleştirmesi.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Laravel Bileşeni</th>
+                <th>Cloudflare Workers Karşılığı</th>
+                <th>Uyarlama Notu</th>
+              </tr>
+            </thead>
+            <tbody id="adaptation-tbody">
+              <tr><td colspan="3">Uyarlama tablosu yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info-banner">
+          <strong>GCP Yayın Notu:</strong> GCP ücretsiz kredi / deneme hesabı alınamadığı için ödev kuralları
+          gereğince ücretli kaynak oluşturulmamış; proje yerel Laravel ortamında doğrulanıp Cloudflare Workers Free
+          üzerinde canlı HTTPS yayına alınmıştır.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>Melih Karaahmet</strong> • Tech Istanbul Bulut Teknolojileri Eğitimi (Ödev 03)</span>
+      <span>Cloudflare Workers Free • TypeScript &amp; Static Assets</span>
+    </div>
+  </footer>
+
+  <script src="/js/portal.js"></script>
+</body>
+</html>
