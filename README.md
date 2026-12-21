@@ -14,7 +14,7 @@ Bu depo, **Bulut Altyapı & Servis Durum Portalı** uygulamasının iki farklı 
 ## Yayın ve Kaynak Bağlantıları
 
 - **GitHub Deposu:** https://github.com/melihkrhmet28/tech-istanbul-odev-03
-- **Cloudflare Workers Canlı HTTPS Adresi:** _Yayın sonrası güncellenecektir_
+- **Cloudflare Workers Canlı HTTPS Adresi:** https://tech-istanbul-odev-03.tech-istanbul-odev-03-worker.workers.dev
 - **GCP Compute Engine Durumu:** Ücretsiz deneme / kredi alınamadığından ödev kuralları gereğince ücretli kaynak oluşturulmamıştır.
 
 ## Klasör Yapısı
