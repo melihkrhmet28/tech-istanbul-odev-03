@@ -61,7 +61,7 @@ sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl enable --now php8.5-fpm nginx && sudo systemctl reload nginx
 ```
 
-> **Maliyet Kontrolü:** Değerlendirme/kanıt ekran görüntüleri alındıktan sonra ücret oluşmaması için `i-07713f51d578dcc4a` (`16.171.250.98`) EC2 sunucusu sonlandırılmalıdır (terminate).
+> **Maliyet Kontrolü:** `http://16.171.250.98` (`ec2-16-171-250-98.eu-north-1.compute.amazonaws.com` / `i-07713f51d578dcc4a`) adresi teslim kanıtları alındıktan sonra **sonlandırılmıştır (Terminated)** ve ücretli kaynak kalmadığı kontrol edilmiştir.
 
 ## Klasör Yapısı
 
