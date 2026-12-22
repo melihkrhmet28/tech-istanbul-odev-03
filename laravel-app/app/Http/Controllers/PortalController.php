@@ -46,7 +46,7 @@ class PortalController extends Controller
             'author' => CloudDataService::AUTHOR_NAME,
             'environment' => config('app.env', 'production'),
             'runtime' => 'Laravel ' . app()->version() . ' / PHP ' . PHP_VERSION,
-            'platform' => 'Yerel Laravel Sunucusu',
+            'platform' => config('app.platform', 'Yerel Laravel Sunucusu'),
             'status' => 'operational',
             'app_debug' => (bool) config('app.debug'),
             'https' => $request->isSecure(),

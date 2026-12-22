@@ -54,6 +54,8 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    'platform' => env('APP_PLATFORM', 'Yerel Laravel Sunucusu'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone
